@@ -1,0 +1,28 @@
+{
+  "catalog": [
+    {"name":"Air Conditioner","icon":"❄️","w":1500,"key":"ac"},
+    {"name":"Ceiling Fan","icon":"🌀","w":75,"key":"fan"},
+    {"name":"LED Bulb","icon":"💡","w":9,"key":"led"},
+    {"name":"Refrigerator","icon":"🧊","w":150,"key":"fridge"},
+    {"name":"Television","icon":"📺","w":100,"key":"tv"},
+    {"name":"Washing Machine","icon":"🧺","w":500,"key":"wm"},
+    {"name":"Water Heater / Geyser","icon":"🚿","w":2000,"key":"geyser"},
+    {"name":"Laptop","icon":"💻","w":60,"key":"laptop"},
+    {"name":"Desktop Computer","icon":"🖥️","w":200,"key":"pc"},
+    {"name":"Water Pump","icon":"🚰","w":750,"key":"pump"},
+    {"name":"Microwave","icon":"🍲","w":1200,"key":"mw"},
+    {"name":"Electric Iron","icon":"👔","w":1000,"key":"iron"},
+    {"name":"Wi-Fi Router","icon":"📶","w":10,"key":"wifi"}
+  ],
+  "profiles": {
+    "student": {"label":"Student / Bachelor","list":[["fan",1,8],["led",2,6],["laptop",1,6],["wifi",1,24],["iron",1,0.1]]},
+    "small": {"label":"Small Family","list":[["fan",3,8],["led",5,6],["fridge",1,24],["tv",1,4],["wm",1,0.5],["geyser",1,0.5],["wifi",1,24],["pump",1,0.5]]},
+    "medium": {"label":"Medium Family","list":[["ac",1,6],["fan",4,10],["led",8,6],["fridge",1,24],["tv",1,5],["wm",1,0.7],["geyser",1,0.7],["wifi",1,24],["pump",1,0.7],["mw",1,0.3],["iron",1,0.3]]},
+    "large": {"label":"Large Family","list":[["ac",2,7],["fan",6,10],["led",12,6],["fridge",1,24],["tv",2,5],["wm",1,1],["geyser",2,0.8],["wifi",1,24],["pump",1,1],["mw",1,0.4],["pc",1,4],["iron",1,0.4]]},
+    "custom": {"label":"Custom Household","list":[]}
+  },
+  "seasons": {
+    "summer": {"ac":8,"fan":12,"fridge":24,"geyser":0,"led":6},
+    "winter": {"ac":0,"fan":2,"fridge":18,"geyser":1.5,"led":8}
+  }
+}

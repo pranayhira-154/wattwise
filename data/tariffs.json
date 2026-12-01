@@ -1,0 +1,13 @@
+{
+  "_note": "MOCK / DEMO tariffs for demonstration only. Not official government or DISCOM rates. slabs: upto = cumulative units per 30-day month (null = no limit).",
+  "states": {
+    "Maharashtra": {"provider": "Demo DISCOM (MH)", "fixed": 120, "dutyPct": 16, "fuelPerUnit": 0.35, "slabs": [{"upto":100,"rate":3},{"upto":200,"rate":5},{"upto":300,"rate":7},{"upto":null,"rate":8}]},
+    "Delhi": {"provider": "Demo DISCOM (DL)", "fixed": 100, "dutyPct": 5, "fuelPerUnit": 0.4, "slabs": [{"upto":200,"rate":3},{"upto":400,"rate":4.5},{"upto":800,"rate":6.5},{"upto":null,"rate":7}]},
+    "Karnataka": {"provider": "Demo DISCOM (KA)", "fixed": 90, "dutyPct": 9, "fuelPerUnit": 0.3, "slabs": [{"upto":100,"rate":4},{"upto":200,"rate":5.5},{"upto":null,"rate":7.5}]},
+    "Tamil Nadu": {"provider": "Demo DISCOM (TN)", "fixed": 60, "dutyPct": 5, "fuelPerUnit": 0.25, "slabs": [{"upto":100,"rate":0},{"upto":200,"rate":2.5},{"upto":400,"rate":4.5},{"upto":500,"rate":6},{"upto":null,"rate":8}]},
+    "Uttar Pradesh": {"provider": "Demo DISCOM (UP)", "fixed": 110, "dutyPct": 5, "fuelPerUnit": 0.45, "slabs": [{"upto":150,"rate":4.5},{"upto":300,"rate":5.5},{"upto":500,"rate":6.5},{"upto":null,"rate":7}]},
+    "Gujarat": {"provider": "Demo DISCOM (GJ)", "fixed": 80, "dutyPct": 15, "fuelPerUnit": 0.5, "slabs": [{"upto":50,"rate":3.2},{"upto":200,"rate":3.9},{"upto":250,"rate":5},{"upto":null,"rate":5.2}]},
+    "West Bengal": {"provider": "Demo DISCOM (WB)", "fixed": 70, "dutyPct": 6, "fuelPerUnit": 0.3, "slabs": [{"upto":102,"rate":4.5},{"upto":180,"rate":5.5},{"upto":300,"rate":6.5},{"upto":null,"rate":7.5}]},
+    "Rajasthan": {"provider": "Demo DISCOM (RJ)", "fixed": 100, "dutyPct": 6, "fuelPerUnit": 0.4, "slabs": [{"upto":50,"rate":4.2},{"upto":150,"rate":6},{"upto":300,"rate":6.5},{"upto":null,"rate":7.4}]}
+  }
+}

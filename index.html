@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WattWise – Smart Electricity Bill & Slab Simulator</title>
+<meta name="description" content="Understand your electricity bill, tariff slabs and appliance costs. Demo tariffs only.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script src="js/tariff-engine.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div id="loading" class="loading">Loading WattWise…</div>
+<aside class="side">
+  <div class="brand">⚡ WattWise</div>
+  <nav aria-label="Main">
+    <button data-nav="calc"><i data-lucide="calculator"></i>Calculator</button>
+    <button data-nav="bill"><i data-lucide="receipt"></i>Bill Breakdown</button>
+    <button data-nav="sim"><i data-lucide="sliders-horizontal"></i>What-If</button>
+    <button data-nav="tips"><i data-lucide="lightbulb"></i>Saving Tips</button>
+  </nav>
+  <p class="side-f">Built for smarter energy consumption.</p>
+</aside>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand m">⚡ WattWise</div>
+    <div class="tag"><h1>Understand Your Electricity. Control Your Expenses.</h1></div>
+    <div class="acts">
+      <button id="shareBtn" class="btn ghost"><i data-lucide="share-2"></i><span>Share</span></button>
+      <button id="themeBtn" class="btn ghost" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <p class="demo">Demo mode: all tariffs are <b>MOCK / DEMO</b> values, not official government or DISCOM rates.</p>
+    <div id="summary" class="grid6"></div>
+
+    <section id="p-calc" class="page">
+      <div class="card ctrl">
+        <label>Household<select id="profileSel"></select></label>
+        <label>State <small id="provider"></small><select id="stateSel"></select></label>
+        <label>Billing days<input id="daysIn" type="number" min="1" max="62" inputmode="numeric"></label>
+        <div class="seasons" role="group" aria-label="Season preset">
+          <span>Season</span>
+          <button class="chip" data-season="summer">☀️ Summer</button>
+          <button class="chip" data-season="winter">❄️ Winter</button>
+          <button class="chip" data-season="custom">Custom</button>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="sec-h"><h2>Appliances</h2><button id="addBtn" class="btn"><i data-lucide="plus"></i>Add</button></div>
+          <div id="appList" class="applist"></div>
+        </div>
+        <div>
+          <div class="card"><h2>Costliest appliances</h2><div id="rank"></div></div>
+          <div class="card"><h2>Smart recommendations</h2><ul id="recs" class="recs"></ul></div>
+          <div class="card"><h2>Monthly consumption <small>(simulated demo data)</small></h2><div id="monthly" class="chart"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p-bill" class="page" hidden>
+      <div class="card"><h2>Tariff slabs</h2><div id="slabViz"></div></div>
+      <div class="two">
+        <div class="card"><h2>Slab-wise cost</h2><div class="tw"><table><thead><tr><th>Slab (units)</th><th>Used</th><th>Rate</th><th>Cost</th></tr></thead><tbody id="slabRows"></tbody></table></div></div>
+        <div class="card"><h2>Bill summary</h2><div class="tw"><table><tbody id="chargeRows"></tbody></table></div></div>
+      </div>
+      <div class="card"><button id="expandBtn" class="btn ghost" aria-expanded="false" aria-controls="detailPanel">Show detailed calculation</button>
+        <button id="printBtn" class="btn ghost">Print</button><div id="detailPanel" hidden></div></div>
+    </section>
+
+    <section id="p-sim" class="page" hidden>
+      <div class="sec-h"><h2>What-If Simulator</h2><div class="row"><button id="ledBtn" class="btn ghost">💡 LED swap</button><button id="resetSim" class="btn ghost">Reset</button><button id="saveSim" class="btn">Save scenario</button></div></div>
+      <div id="cmp" class="grid3"></div>
+      <div class="card"><h2>Optimized slab position</h2><div id="simSlab"></div></div>
+      <div id="simList" class="applist"></div>
+      <div id="savedBox" class="card" hidden><div class="sec-h"><h2>Saved scenarios</h2><button id="clearSaved" class="btn ghost">Clear</button></div>
+        <div class="tw"><table><thead><tr><th>Name</th><th>Units</th><th>Bill</th><th>Slab</th><th>Saved</th></tr></thead><tbody id="savedRows"></tbody></table></div></div>
+    </section>
+
+    <section id="p-tips" class="page" hidden>
+      <h2>Energy-saving tips</h2>
+      <div id="tipCats" class="chips"></div>
+      <div id="tipGrid" class="applist"></div>
+      <p class="muted">Savings are rough illustrative ranges. Use the season presets on the Calculator page to model summer and winter usage.</p>
+    </section>
+    <footer>Built for smarter energy consumption.</footer>
+  </main>
+</div>
+
+<nav class="bottom" aria-label="Mobile">
+  <button data-nav="calc"><i data-lucide="calculator"></i>Calc</button>
+  <button data-nav="bill"><i data-lucide="receipt"></i>Bill</button>
+  <button data-nav="sim"><i data-lucide="sliders-horizontal"></i>What-If</button>
+  <button data-nav="tips"><i data-lucide="lightbulb"></i>Tips</button>
+</nav>
+
+<dialog id="appDlg"><form id="appForm"><h2 id="dlgTitle"></h2>
+  <label>Pick from list<select id="catalogSel"></select></label>
+  <label>Name<input id="fName" maxlength="40"></label>
+  <label>Icon (emoji)<input id="fIcon" maxlength="4"></label>
+  <label>Wattage (W)<input id="fW" type="number" inputmode="decimal" min="1" max="10000"></label>
+  <label>Quantity<input id="fQ" type="number" inputmode="numeric" min="1" max="50"></label>
+  <label>Hours per day<input id="fH" type="number" inputmode="decimal" min="0" max="24" step="0.1"></label>
+  <p id="fErr" class="err" role="alert"></p>
+  <div class="row"><button type="button" id="dlgCancel" class="btn ghost">Cancel</button><button class="btn">Save</button></div></form></dialog>
+<dialog id="confirmDlg"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="row"><button id="cfCancel" class="btn ghost">Cancel</button><button id="cfOk" class="btn">Confirm</button></div></dialog>
+<div id="toasts" aria-live="polite"></div>
+</body>
+</html>
